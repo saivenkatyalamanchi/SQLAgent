@@ -1,0 +1,24 @@
+Sun Apr 26 20:34:21 2026 - Error: (psycopg.errors.SyntaxError) syntax error at or near "LIMIT"
+LINE 1: SELECT * FROM customer; LIMIT 50
+                                ^
+[SQL: SELECT * FROM customer; LIMIT 50]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+Sun Apr 26 20:34:24 2026 - Error: Only SELECT allowed
+Sun Apr 26 20:34:30 2026 - Error: Only SELECT allowed
+Sun Apr 26 20:34:30 2026 - Failure: Max retries reached
+Sun Apr 26 20:37:57 2026 - Query: list any 20 customers | SQL: SELECT * FROM customer LIMIT 20;
+Sun Apr 26 20:50:57 2026 - Query: Who are the top 5 customers based on their total amount spent across all invoices? Please include their IDs and full names. | SQL: SELECT
+  c.customer_id,
+  c.first_name,
+  c.last_name,
+  SUM(i.total) AS total_spent
+FROM customer AS c
+JOIN invoice AS i
+  ON c.customer_id = i.customer_id
+GROUP BY
+  c.customer_id,
+  c.first_name,
+  c.last_name
+ORDER BY
+  total_spent DESC
+LIMIT 5;

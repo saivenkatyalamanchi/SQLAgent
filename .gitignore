@@ -1,0 +1,20 @@
+# Environment variables (CRITICAL TO IGNORE)
+.env
+
+# Python / IDE
+.venv/
+.idea/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Frontend (Node/React)
+frontend/node_modules/
+frontend/dist/
+frontend/.eslintcache
+frontend/dist-ssr/
+
+# Logs & DB
+*.log
+*.sqlite3
